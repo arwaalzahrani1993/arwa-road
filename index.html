@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طريق أروى</title>
+<meta name="description" content="اركب السيارة وشوف نتايج حملاتي على لوحات الطريق.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="طريق أروى">
+<meta property="og:description" content="اركب السيارة وشوف نتايج حملاتي على لوحات الطريق.">
+<meta property="og:url" content="https://arwaalzahrani1993.github.io/arwa-road/">
+<meta property="og:image" content="https://arwaalzahrani1993.github.io/arwa-road/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="طريق أروى">
+<meta name="twitter:description" content="اركب السيارة وشوف نتايج حملاتي على لوحات الطريق.">
+<meta name="twitter:image" content="https://arwaalzahrani1993.github.io/arwa-road/media/share.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--g:#0c2824;--c:#fffaf0;--y:#e9b341}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden}
+body{background:#f6dfb8;color:var(--g);font:16px/1.7 Alexandria,Tahoma,sans-serif}
+canvas#v{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:0}
+button,.b{font:inherit;font-weight:600;min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:var(--g);color:var(--c);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.y{background:var(--y);color:var(--g)}.l{background:var(--c);color:var(--g)}:focus-visible{outline:3px solid #b3201f;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:14px 16px;pointer-events:none;z-index:2}header>*{pointer-events:auto}
+#start{position:fixed;z-index:3;right:max(5vw,18px);top:15vh;width:min(400px,calc(100vw - 36px));background:var(--c);border-radius:16px;padding:20px 22px}
+h1{font-weight:800;font-size:clamp(30px,4vw,42px);line-height:1.3;margin:0 0 8px}#start p{margin:0 0 16px;font-size:17px}
+#hint{font-size:14px;margin:12px 0 0!important}dialog img{display:block;width:100%;height:auto;border-radius:8px;margin-top:12px}#proof{width:min(1000px,calc(100vw - 28px))}@media(max-width:700px){.sc{overflow-x:auto}.sc img{width:820px;max-width:none}}#proof h2,#list h2{font-size:22px;margin:4px 0}
+#card{position:fixed;z-index:2;right:18px;bottom:86px;width:min(370px,calc(100vw - 36px));background:var(--c);border-radius:14px;padding:16px 18px;transition:opacity .25s,transform .25s}
+#card[hidden]{display:block;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}#card h2{font-size:20px;line-height:1.5;margin:0}#card p{margin:2px 0 0;font-size:15px}#card .b{margin-top:10px}
+nav{position:fixed;z-index:2;inset:auto 0 16px;display:flex;gap:10px;justify-content:center;align-items:center;padding:0 16px;pointer-events:none}nav>*{pointer-events:auto}
+#dot{position:fixed;z-index:2;width:110px;height:110px;margin:-55px;border:3px solid #fffaf0;border-radius:50%;pointer-events:none}#dot i{position:absolute;inset:32px;border-radius:50%;background:#fffaf0}
+dialog{border:0;border-radius:16px;background:var(--c);color:var(--g);padding:22px;width:min(620px,calc(100vw - 28px));max-height:86vh;overflow:auto}dialog::backdrop{background:#0c2824b0}dialog h3{margin:16px 0 0;font-size:18px}dialog p{margin:0}
+[hidden]{display:none}
+@media(max-width:700px){#card{bottom:auto;top:74px;padding:12px 15px}#start{top:78px}}
+</style></head><body>
+<canvas id="v" tabindex="0" aria-label="طريق مجسم تسوق فيه بين أعمال أروى"></canvas>
+<header><button id="all" class="l">النتايج كقائمة</button><a class="b" href="https://wa.me/966569404241">واتساب</a></header>
+<section id="start"><h1>هلا، أنا أروى</h1><p>أدير حملات إعلانية ومتاجر إلكترونية، هدفها واحد: مبيعات أكثر. نتايجي على هالطريق، اركب وشوفها.</p><button id="go" class="y" disabled>نجهّز السيارة…</button><p id="hint"></p></section>
+<section id="card" hidden aria-live="polite"><h2></h2><p></p><a class="b y" href="https://wa.me/966569404241" hidden>أرسل رابط متجرك</a><button id="pf" class="b y" hidden>شوف الإثبات</button></section>
+<nav hidden><button id="next" class="y">المحطة الجاية</button><button id="prev" class="l">اللي قبلها</button></nav>
+<div id="dot" hidden><i></i></div>
+<dialog id="list"><button id="x" class="l" style="float:left">إغلاق</button><h2>نتايج أروى</h2><div></div></dialog>
+<dialog id="proof"><button id="px" class="l" style="float:left">إغلاق</button><h2></h2><div class="sc"><img alt="لقطة من لوحة الأرقام"></div></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script src="data.js"></script><script type="module" src="game.js"></script>
+</body></html>
